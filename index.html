@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de Productos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header style="background-image: url('img/Encabezado.png');">
+    <img src="img/Encabezado.png" alt="Tienda de Productos">
+    <h1>Tienda de Productos</h1>
+  </header>
+
+  <nav>
+    <a href="#Bienvenida">Bienvenido</a>
+    <a href="#Formulario">Formulario</a>
+    <a href="#Contactos">Contáctanos</a>
+  </nav>
+
+  <main>
+    <section id="Bienvenida">
+      <h2>Bienvenido a Nuestra Tienda</h2>
+      <p>Creemos que la moda es mucho más que vestir bien: es una forma de expresar quién eres, de sentirte seguro, cómodo y 
+        auténtico en cada paso que das. Por eso, ponemos a tu alcance una cuidada selección de prendas que combinan estilo, calidad 
+        y tendencia, pensadas para acompañarte en cada momento de tu vida. Desde atuendos casuales para el día a día hasta conjuntos
+         elegantes para ocasiones especiales, cada pieza de nuestra colección está diseñada para resaltar tu personalidad y 
+         adaptarse a tu propio ritmo. Nos apasiona ofrecerte una experiencia de compra única, con atención personalizada, envíos 
+         rápidos y novedades constantes para que siempre encuentres algo que te inspire.</p>
+    </section>
+    <section id="Formulario">
+      <h2>Formulario de Compra</h2>
+      <form action="procesar.php" method="POST" onsubmit="return validarFormulario()">
+
+        <label for="cedula">Cédula:</label>
+        <input type="number" id="cedula" name="cedula" required><br>
+
+        <label for="nombres">Apellidos y nombres:</label>
+        <input type="text" id="nombres" name="nombres" required><br>
+
+        <label for="fecha">Fecha de compra:</label>
+        <input type="date" id="fecha" name="fecha" required><br>
+
+        <h3>Productos</h3>
+
+        <table>
+          <tr><th>Producto</th><th>Cantidad</th></tr>
+
+          <tr>
+            <td>
+              <select name="producto1" id="producto1" required>
+                <option value="">Seleccione</option>
+                <option value="12.50|Camiseta">Camiseta</option>
+                <option value="8.75|Gorra">Gorra</option>
+                <option value="15.00|Pantalón">Pantalón</option>
+                <option value="6.25|Bufanda">Bufanda</option>
+                <option value="10.00|Zapatos">Zapatos</option>
+              </select>
+            </td>
+            <td><input type="number" name="cantidad1" min="1" required></td>
+          </tr>
+
+          <tr>
+            <td>
+              <select name="producto2" id="producto2" required>
+                <option value="">Seleccione</option>
+                <option value="12.50|Camiseta">Camiseta</option>
+                <option value="8.75|Gorra">Gorra</option>
+                <option value="15.00|Pantalón">Pantalón</option>
+                <option value="6.25|Bufanda">Bufanda</option>
+                <option value="10.00|Zapatos">Zapatos</option>
+              </select>
+            </td>
+            <td><input type="number" name="cantidad2" min="1" required></td>
+          </tr>
+
+          <tr>
+            <td>
+              <select name="producto3" id="producto3" required>
+                <option value="">Seleccione</option>
+                <option value="12.50|Camiseta">Camiseta</option>
+                <option value="8.75|Gorra">Gorra</option>
+                <option value="15.00|Pantalón">Pantalón</option>
+                <option value="6.25|Bufanda">Bufanda</option>
+                <option value="10.00|Zapatos">Zapatos</option>
+              </select>
+            </td>
+            <td><input type="number" name="cantidad3" min="1" required></td>
+          </tr>
+        </table>
+
+        <button type="submit">Procesar Compra</button>
+        <button type="reset">Cancelar Compra</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <section id="Contactos">
+    <p><b>Contactos</b></p>
+    <p>Teléfono: 0979040773</p>
+    <p>Email: ljanchatuna@espe.edu.ec</p>
+    <p>Facebook: Springlen</p>
+    </secion>
+  </footer>
+
+  <script>
+    function validarFormulario() {
+      const p1 = document.getElementById('producto1').value;
+      const p2 = document.getElementById('producto2').value;
+      const p3 = document.getElementById('producto3').value;
+      if (p1 === "" || p2 === "" || p3 === "") {
+        alert("Debe seleccionar los tres productos antes de procesar la compra.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
